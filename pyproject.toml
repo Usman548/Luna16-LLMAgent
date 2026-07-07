@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mri-workflow-agent"
+version = "0.1.0"
+description = "LLM-based agent that plans and executes multi-step MRI imaging workflows with deep learning tools"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "MRI Workflow Agent Contributors" },
+]
+keywords = ["mri", "medical-imaging", "llm", "agent", "deep-learning", "pytorch"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.0.0",
+    "numpy>=1.24.0",
+    "nibabel>=5.0.0",
+    "scipy>=1.10.0",
+    "tqdm>=4.65.0",
+]
+
+[project.optional-dependencies]
+llm = ["openai>=1.0.0"]
+dev = ["pytest>=7.0.0"]
+
+[project.scripts]
+mri-agent = "mri_agent.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/usman548/mri-workflow-agent"
+Repository = "https://github.com/usman548/mri-workflow-agent"
+Issues = "https://github.com/usman548/mri-workflow-agent/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mri_agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
